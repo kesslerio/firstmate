@@ -1,0 +1,11 @@
+query_starts=1
+2478818 2478816 2478814 S    sleep 317
+watcher exited after 0s
+after 0.3s:
+  none
+after 1s:
+  none
+after 3s:
+  none
+lock=released
+LABROOT=/tmp/fm-lab-m2b.kxCpGi

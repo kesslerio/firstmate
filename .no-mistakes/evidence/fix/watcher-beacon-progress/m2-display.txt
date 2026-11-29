@@ -1,0 +1,9 @@
+M2a healthy display sweep: queries_read=8 beacon_max_age=1s progress_advances=5 guard_down_samples=0
+M2a probe leftovers during sweep: 2 (expected: in-flight query children)
+M2a after watcher TERM: leftover_query_children=1 lock_dir=released
+M2b hanging query started: query_pid=2463310 query_children=2
+M2b after watcher TERM: watcher_exited=yes after=0s leftover_271=1 query_alive=no lock=released
+M2b successor: took_lock=yes pid=2463543
+M2b final leftover: 271=1 273=1
+watch.out tail: 
+LABROOT=/tmp/fm-lab-m2.9SJdD4

@@ -1,0 +1,8 @@
+HOME=/tmp/fm-lab-m1.fYzowT/home watcher=2451934 lock=2451934
+start: reads=3
+M1 healthy: reads=20 beacon_max_age=1s cycle_advances=0 progress_advances=7 guard_down_samples=0
+guard sample: 
+M1 frozen: reads_before=20 reads_after=31 beacon_age=8s
+M1 frozen guard: ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ●  WATCHER DOWN - SUPERVISION IS OFF ●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: 8s ago, grace 6s). ●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair. ● 
+watch.out tail: 
+LABROOT=/tmp/fm-lab-m1.fYzowT

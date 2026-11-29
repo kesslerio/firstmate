@@ -1,0 +1,9 @@
+M3 plain home, beacon 400s old: DOWN
+M3 config/watch.env FM_POLL=600, beacon 400s old: ok
+M3 watch.env POLL=100 + x-mode.env POLL=2000, beacon 1500s old: ok
+M3 watch.env POLL=100 only, beacon 1500s old: DOWN
+M3 direct watcher, watch.env FM_POLL=1, cycle advances in ~6s: 4
+M3 direct watcher, watch.env POLL=15 + x-mode.env POLL=1, cycle advances in ~6s: 4
+M3 direct watcher, watch.env POLL=15 only (control), cycle advances in ~6s: 0
+M3 .watch-cycle vs beacon: see m1-scan.txt (cycle_advances=0 while beacon/progress advanced)
+LABROOT=/tmp/fm-lab-m3.37GsUm

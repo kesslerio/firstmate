@@ -1,0 +1,8 @@
+both queries reached in 0s (slow bounded by the 5s progress read):
+/tmp/fm-lab-m4.uYnRft/fast-wt
+/tmp/fm-lab-m4.uYnRft/slow-wt
+slow descendant pid=2539499 alive=yes
+after the slow query's bound: slow_child_alive=no
+watch still running=yes beacon_age=0s
+final slow_child_alive=no lock=released
+LABROOT=/tmp/fm-lab-m4.uYnRft
