@@ -1,0 +1,62 @@
+Firstmate watcher live validation at 5d148a401302bd19b0b299a1e0b19ba8f84e6601
+
+$ FM_HOME=<cadence-lab> FM_POLL=1 bin/fm-watch.sh
+  watch.env FM_POLL=30 held the first cycle for the full 3s observation despite ambient FM_POLL=1
+  watcher exit=-15, lock present=False
+$ FM_HOME=<cadence-lab> bin/fm-watch.sh  # with x-mode.env
+  x-mode.env FM_POLL=1 superseded watch.env, next cycle advanced after 1.58s
+  watcher exit=-15, lock present=False
+
+$ bin/fm-check-register.sh <four local silent 2s checks>; bin/fm-watch.sh
+  configured checkpoint=1s, all four checks started, first cycle unchanged, distinct sampled beacon mtimes=2, age=0.97s
+  watcher exit=-15, lock present=False
+  configured checkpoint=30s, all four checks started, first cycle unchanged, distinct sampled beacon mtimes=1, age=7.7s
+  watcher exit=-15, lock present=False
+
+$ FM_HOME=<scan-lab> FM_STATUS_SIZE_READER=<slow size reader> bin/fm-watch.sh
+  healthy parent, status reads=6, beacon age=0.98s, cycle unchanged
+  stopped parent, status reads=12, beacon age=6.38s, only the child marker advanced
+  watcher exit=-15, lock present=False
+
+$ FM_HOME=<display-lab> bin/fm-watch.sh  # Rex marks with slow synthetic status endpoint
+  running parent, elapsed=6.02s, max beacon age=2.0s, same cycle, status reads=5
+  stopped parent, query count 5 -> 9, age=6.64s, child marker advanced=True
+  ●  WATCHER DOWN - SUPERVISION IS OFF
+  TERM during status read, lock released=True, surviving query processes=[]
+  watcher exit=-15, lock present=False
+
+$ FM_HOME=<warning-lab> bin/fm-watch.sh  # synthetic Herdr protocol-20 response
+warning: herdr project groups: Herdr protocol 20 is below the verified protocol 22 (Herdr 0.9.5); tags and the agents view stay off until Herdr is upgraded
+  At least two protocol probes, one upgrade warning.
+  watcher exit=-15, lock present=False
+
+$ FM_HOME=<grace-lab> bin/fm-guard.sh
+  350s-old beacon, decimal FM_POLL=0400, guard output empty
+  Same beacon, Relay FM_POLL=15
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: 350s ago, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  source '{run-worktree}/.watch-validation/grace/config/x-mode.env' first, then repair missing watcher supervision with a foreground checkpoint: bin/fm-watch-checkpoint.sh --seconds 180.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  watcher exit=-15, lock present=False
+
+$ FM_HOME=<scan-failure-lab> bin/fm-watch.sh  # injected capture allocation error
+  capture attempt 1
+mktemp: simulated allocation failure
+watcher: FAILED - scan_signals did not produce a usable result in {run-worktree}/.watch-validation/scan-failure-1/state
+  watcher exit=1, lock present=False
+  capture attempt 2
+mktemp: simulated allocation failure
+watcher: FAILED - scan_signals did not produce a usable result in {run-worktree}/.watch-validation/scan-failure-2/state
+  watcher exit=1, lock present=False
+
+$ fm_nm_bounded <fixture> 1 ./query
+query started
+returned=124 elapsed=2s
+No query processes remained running.
+$ fm_nm_bounded <fixture> 2 bash -c "exit 137"
+returned=137
+$ fm_nm_bounded <fixture> 2 printf next-query\n
+next-query
