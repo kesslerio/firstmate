@@ -1,0 +1,16 @@
+
+== forge_pause ==
+Ancestry: coreutils [] pid=1248438 parent=1248422 group=1248393
+Ancestry: bash [gh] pid=1248422 parent=1248421 group=1248393
+Ancestry: bash [ bash -c] pid=1248421 parent=1248395 group=1248393
+Ancestry: bash [ bash -c] pid=1248395 parent=1248394 group=1248393
+Ancestry: bash [ bash -c] pid=1248394 parent=1248393 group=1248393
+Ancestry: coreutils [timeout] pid=1248393 parent=1248389 group=1248393
+Ancestry: bash [fm-crew-state.sh] pid=1248389 parent=1248383 group=1247956
+Ancestry: bash [fm-crew-state.sh] pid=1248383 parent=1248372 group=1247956
+Ancestry: bash [fm-crew-state.sh] pid=1248372 parent=1247997 group=1247956
+Ancestry: bash [fm-crew-state.sh] pid=1247997 parent=1247996 group=1247956
+Ancestry: bash [fm-watch.sh] pid=1247996 parent=1247956 group=1247956
+Ancestry: bash [fm-watch.sh] pid=1247956 parent=1245805 group=1247956
+Idle tmux crew reached PR status through 3 process groups including the watcher
+TERM during synthetic forge query: watcher exit=-15, singleton present=False, running forge processes=[]

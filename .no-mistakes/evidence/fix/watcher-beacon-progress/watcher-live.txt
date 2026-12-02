@@ -1,0 +1,33 @@
+
+== scan ==
+Running beyond 4s grace in one cycle: status reads=9, beacon age=1.83s, cycle marker unchanged=True
+Running watcher | Guard emitted no watcher-down banner
+SIGSTOP: status reads=9 -> 16, child marker advanced=True, beacon unchanged=True, age=7.16s
+Frozen watcher with active child | ●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: 7s ago, grace 4s).
+Resumed watcher | Guard emitted no watcher-down banner
+
+== settings ==
+Direct watcher: predecessor cycle marker cleared, x-mode.env allowed a second cycle within 8s, and watch.env scheduled an idle heartbeat
+FM_POLL=600.5 and a synthetic 600s-old beacon | Guard emitted no watcher-down banner
+FM_POLL=600.5 and a synthetic 675s-old beacon | ●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: 676s ago, grace 661s).
+Explicit decimal grace 0400 and a synthetic 450s-old beacon | WARNING: watcher still down (same stale episode; last beat: 450s ago, grace 0400s) - full banner already printed this episode.
+Duplicate watcher below the stall bound: watcher: lock held by live pid 1213054 but heartbeat is stale for 675s (>661s); inspect or stop that watcher before re-arming.
+Duplicate watcher past the stall bound: watcher: replaced stalled pid 1213054 (beacon 2000s past hard bound 1983s)
+
+== queries ==
+Rex display sweep: slow resolver and child stopped, real axi status then reached the next synthetic worktree after 7.10s; b-next cache follows
+clear
+Rex sweep after another 5s: completed or started 7 slow task reads, beacon age=0.14s, cycle marker unchanged=True
+Running watcher during long Rex sweep | Guard emitted no watcher-down banner
+TERM during next Rex resolver: watcher exit=-15, singleton present=False, running resolver processes=[]
+
+== read_error ==
+Capture setup failure 1: watcher exit=1, singleton present=False
+watcher: FAILED - scan_signals did not produce a usable result
+Capture setup failure 2: watcher exit=1, singleton present=False
+watcher: FAILED - scan_signals did not produce a usable result
+
+== display_diagnostic ==
+warning: herdr project groups: <lab-home>/config/herdr-project-groups: ignoring rule with invalid group name "invalid!" (letters, digits, . _ + - only)

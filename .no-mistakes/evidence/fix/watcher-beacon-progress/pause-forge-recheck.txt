@@ -1,0 +1,28 @@
+Setup diagnostic. This first attempt hit the detached home-summary refresh. The measured deadline belongs to that refresh's forge query. See pause-forge-live.txt for cancellation of the managed stale-pane query.
+
+== forge_pause ==
+Ancestry: bash [gh] pid=1241547 parent=1241544 group=1241526
+Ancestry: bash [ bash -c] pid=1241544 parent=1241532 group=1241526
+Ancestry: bash [ bash -c] pid=1241532 parent=1241528 group=1241526
+Ancestry: bash [ bash -c] pid=1241528 parent=1241526 group=1241526
+Ancestry: coreutils [timeout] pid=1241526 parent=1241510 group=1241526
+Ancestry: bash [fm-crew-state.sh] pid=1241510 parent=1241499 group=1240997
+Ancestry: bash [fm-crew-state.sh] pid=1241499 parent=1241459 group=1240997
+Ancestry: bash [fm-crew-state.sh] pid=1241459 parent=1241003 group=1240997
+Ancestry: bash [fm-crew-state.sh] pid=1241003 parent=1241000 group=1240997
+Ancestry: bash [fm-crew-state.sh bash -c] pid=1241000 parent=1240997 group=1240997
+Ancestry: coreutils [fm-crew-state.sh,timeout] pid=1240997 parent=1240981 group=1240997
+Ancestry: bash [] pid=1240981 parent=1240960 group=1240782
+Ancestry: bash [] pid=1240960 parent=1240958 group=1240782
+Ancestry: bash [] pid=1240958 parent=1240940 group=1240782
+Ancestry: bash [] pid=1240940 parent=1240847 group=1240782
+Ancestry: bash [] pid=1240847 parent=1240787 group=1240782
+Ancestry: bash [] pid=1240787 parent=1240786 group=1240782
+Ancestry: bash [ bash -c] pid=1240786 parent=1240782 group=1240782
+Ancestry: coreutils [timeout] pid=1240782 parent=1240774 group=1240782
+Ancestry: bash [] pid=1240774 parent=1240756 group=1240450
+Ancestry: bash [] pid=1240756 parent=1240450 group=1240450
+Idle tmux crew reached PR status through 4 process groups including the watcher
+TERM during synthetic forge query: watcher exit=-15, singleton present=False, running forge processes=[1241547, 1241549]
+Watcher exited after 0.27s. Query stopped after 5.00s (configured forge query limit: 5s).
+Watcher output: 

@@ -1,0 +1,1 @@
+fm-herdr-lab: session 'fm-lab-v' would bind a 117-byte socket path, over the 103-byte sun_path limit: {run-worktree}/.h/herdr/sessions/fm-lab-v/herdr-client.sock
