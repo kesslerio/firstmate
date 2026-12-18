@@ -1,0 +1,26 @@
+{run-worktree}/.q/lab.tmahpq/main
+Lab uncapped on http://127.0.0.1:45833
+/tmp/mate.KF8Cb0
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.q/lab.tmahpq/main
+warning: T3 telemetry at http://127.0.0.1:45833 is not confirmed off; run the server that hosts Firstmate workers with T3CODE_TELEMETRY_ENABLED=false (docs/t3code-backend.md)
+warning: secondmate abortuncapped sync skipped before launch: cannot determine default branch
+fm-t3-mcp: T3 t3_thread_send failed: launch turn refused
+error: T3 refused the launch turn for abortuncapped on thread mcp:96d7bbbe-00fe-4e45-bb03-42bfaea00858; inspect the thread in T3 Code
+Pending archive of mcp:96d7bbbe-00fe-4e45-bb03-42bfaea00858, credential link and launch environment present
+"mcp:96d7bbbe-00fe-4e45-bb03-42bfaea00858"
+error: T3 turn refused while abortuncapped has an active lifecycle operation
+concurrent turn exit=1
+spawn exit=1
+{"tool":"t3_thread_launch","thread":null,"action":null}
+{"tool":"t3_thread_send","thread":"mcp:96d7bbbe-00fe-4e45-bb03-42bfaea00858","action":null}
+{"tool":"t3_thread_organize","thread":"mcp:96d7bbbe-00fe-4e45-bb03-42bfaea00858","action":"archive"}
+{
+  "archived": true,
+  "status": "idle"
+}
+{
+  "env": {
+    "LOCAL_SETTING": "keep"
+  }
+}
+After rollback, child credential link, binding and metadata absent. Parent credential retained.

@@ -1,0 +1,41 @@
+/tmp/fm-lab.nOxw94
+/tmp/child.6Vsqga
+fleet-seats: reserved pool=shared id=child generation=first used=1 capacity=1
+fleet-seats: dispatched id=child generation=first
+fleet-seats: already-dispatched id=child generation=first (never deliver a launch twice)
+@0 keep sleep 30
+@1 fm-child bash 34
+fleet-seats: retained - the endpoint for child generation first holds only a shell; a submitted launch may still execute there (the seat stays counted until evidence resolves it)
+bin/fm-fleet-seats.sh reclaim exit=3
+fleet-seats: pool shared is full (1 of 1 seats held); extra gets no seat for model a - choose an overflow route or wait for a holder to finish
+  holder /tmp/fm-lab.nOxw94/state child
+bin/fm-fleet-seats.sh reserve exit=4
+@0 keep
+fleet-seats: reclaimed id=child generation=first (endpoint-gone)
+fleet-seats: reserved pool=shared id=child generation=second used=1 capacity=1
+fleet-seats: dispatched id=child generation=second
+fleet-seats: already-dispatched id=child generation=second (never deliver a launch twice)
+@0 keep sleep 30
+@2 fm-child bash 975
+fleet-seats: already terminal id=child generation=first
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.nOxw94
+error: generation-mismatch: task child now records generation 'second', not the expected first; nothing was changed
+bin/fm-control.sh child exit=6
+@0 keep sleep 30
+@2 fm-child bash 975
+[{"generation":"first","lifecycle":"reclaimed","route":{"placement":"local","backend":"tmux","target":"test:fm-child","spawn_gen":"first","socket_path":"/tmp/fm-lab.nOxw94/tmux/tmux-1000/fm-lab"}},{"generation":"second","lifecycle":"reserved","route":{"placement":"local","backend":"tmux","target":"test:fm-child","spawn_gen":"second","socket_path":"/tmp/fm-lab.nOxw94/tmux/tmux-1000/fm-lab"}}]
+fleet-seats: pool shared is full (1 of 1 seats held); extra gets no seat for model a - choose an overflow route or wait for a holder to finish
+  holder /tmp/fm-lab.nOxw94/state child
+bin/fm-fleet-seats.sh reserve exit=4
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.nOxw94
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the guarded operation WILL still run.
+●  repair missing watcher supervision according to the session-start block for this harness; do not use shell &.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+teardown child complete (window test:fm-child, worktree /tmp/child.6Vsqga)
+@0 keep
+[{"generation":"first","lifecycle":"reclaimed"},{"generation":"second","lifecycle":"released"}]
+fleet-seats: reserved pool=shared id=extra generation=final used=1 capacity=1

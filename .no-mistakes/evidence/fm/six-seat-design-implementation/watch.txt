@@ -1,0 +1,8 @@
+{run-worktree}/.q/lab.1Cmd2T/main
+Lab watch on http://127.0.0.1:43285
+mixed captain peer status=2 MCP requests=0 marker=pending
+mixed peer captain status=2 MCP requests=0 marker=pending
+same server ["http://127.0.0.1:43285","env-fake-1"] idle watch status=1
+{"tool":"t3_environment_read","thread":null}
+{"tool":"t3_thread_read","thread":"captain"}
+{"tool":"t3_thread_read","thread":"peer"}

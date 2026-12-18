@@ -1,0 +1,18 @@
+{run-worktree}/.q/lab.CfsXw8/main
+Lab auto on http://127.0.0.1:34161
+{"threadId":"captain","status":"running","activeRunId":"run-1"}
+[2026-12-18T07:07:51-0800] daemon starting (pid 3252479); target=captain; target_source=FM_SUPERVISOR_TARGET; backend=t3code; backend_source=FM_SUPERVISOR_BACKEND; afk=off; inject_skip='heartbeat'; stale_escalate=240s; batch=90s
+Switching synthetic credential to another environment with same thread ID before flush
+daemon exit=0
+[2026-12-18T07:07:51-0800] daemon starting (pid 3252479); target=captain; target_source=FM_SUPERVISOR_TARGET; backend=t3code; backend_source=FM_SUPERVISOR_BACKEND; afk=off; inject_skip='heartbeat'; stale_escalate=240s; batch=90s
+[2026-12-18T07:07:53-0800] daemon shutting down
+{"tool":"t3_environment_read","thread":null,"requestId":null}
+{"tool":"t3_project_list","thread":null,"requestId":null}
+{"tool":"t3_thread_list","thread":null,"requestId":null}
+{"tool":"t3_thread_read","thread":"captain","requestId":null}
+{"tool":"t3_environment_read","thread":null,"requestId":null}
+{"tool":"t3_thread_read","thread":"captain","requestId":null}
+{"tool":"t3_environment_read","thread":null,"requestId":null}
+{"tool":"t3_thread_read","thread":"captain","requestId":null}
+sends=0
+Digest still buffered

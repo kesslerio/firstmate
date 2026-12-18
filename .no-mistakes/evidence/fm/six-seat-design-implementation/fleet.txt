@@ -1,0 +1,62 @@
+/tmp/fleet.EpjTo3/primary
+/tmp/fleet.EpjTo3/local
+/tmp/fleet.EpjTo3/host
+Uncapped, default model
+no holder created
+Opted in. Primary holds one seat. Reject unresolved model, malformed binding and missing registered state.
+fleet-seats: no seat - harness claude launches an unverified default model; pass an explicit --model while fleet seat pools are configured (a pooled model is never launched without a counted seat; choose another route or repair the authority)
+default model exit=5
+fleet-seats: no seat - this home's fleet root cannot be resolved from its secondmate parent binding (a pooled model is never launched without a counted seat; choose another route or repair the authority)
+reserve broken exit=5
+fleet-seats: no seat - a fleet task record cannot be read (a pooled model is never launched without a counted seat; choose another route or repair the authority)
+reserve missing exit=5
+fleet-seats: reserved pool=shared id=nested generation=first used=2 capacity=6
+fleet-seats: no seat - remote secondmate(s) host have not confirmed the current seat policy, so their agents cannot be counted yet (a pooled model is never launched without a counted seat; choose another route or repair the authority)
+reserve nopol exit=5
+served host policy=3824052216-127 epoch=r179760650940331176.1 holders=0
+{"epoch":"r179760650940331176.1","complete":true,"holders":[]}
+Queue four remote reservations and race primary and local requests against policy delivery
+served host policy=3824052216-127 epoch=r179760650940331176.2 holders=3
+remote1 status=0
+fleet-seats: reserved pool=shared id=remote1 generation=g-remote1 (granted by the fleet root)
+remote2 status=0
+fleet-seats: reserved pool=shared id=remote2 generation=g-remote2 (granted by the fleet root)
+remote3 status=4
+fleet-seats: pool shared is full (6 of 6 seats held); remote3 gets no seat for model a - choose an overflow route or wait for a holder to finish
+remote4 status=0
+fleet-seats: reserved pool=shared id=remote4 generation=g-remote4 (granted by the fleet root)
+main1 status=0
+fleet-seats: reserved pool=shared id=main1 generation=g-main1 used=3 capacity=6
+local1 status=5
+fleet-seats: no seat - remote secondmate(s) host have not confirmed the current seat policy, so their agents cannot be counted yet (a pooled model is never launched without a counted seat; choose another route or repair the authority)
+main2 status=5
+fleet-seats: no seat - remote secondmate(s) host have not confirmed the current seat policy, so their agents cannot be counted yet (a pooled model is never launched without a counted seat; choose another route or repair the authority)
+local2 status=5
+fleet-seats: no seat - remote secondmate(s) host have not confirmed the current seat policy, so their agents cannot be counted yet (a pooled model is never launched without a counted seat; choose another route or repair the authority)
+main3 status=5
+fleet-seats: no seat - remote secondmate(s) host have not confirmed the current seat policy, so their agents cannot be counted yet (a pooled model is never launched without a counted seat; choose another route or repair the authority)
+local3 status=5
+fleet-seats: no seat - remote secondmate(s) host have not confirmed the current seat policy, so their agents cannot be counted yet (a pooled model is never launched without a counted seat; choose another route or repair the authority)
+{"epoch":"r179760650940331176.2","complete":true,"holders":[{"state_dir":"/tmp/fleet.EpjTo3/host/state","task":"remote2","generation":"g-remote2","model":"a","lifecycle":"reserved"},{"state_dir":"/tmp/fleet.EpjTo3/host/state","task":"remote1","generation":"g-remote1","model":"a","lifecycle":"reserved"},{"state_dir":"/tmp/fleet.EpjTo3/host/state","task":"remote4","generation":"g-remote4","model":"a","lifecycle":"reserved"}]}
+fleet-seats: pool shared is full (6 of 6 seats held); extra gets no seat for model b - choose an overflow route or wait for a holder to finish
+  holder /tmp/fleet.EpjTo3/local/state nested
+  holder /tmp/fleet.EpjTo3/primary/state .primary
+  holder /tmp/fleet.EpjTo3/primary/state main1
+  holder remote:host:/tmp/fleet.EpjTo3/host/state remote1
+  holder remote:host:/tmp/fleet.EpjTo3/host/state remote2
+  holder remote:host:/tmp/fleet.EpjTo3/host/state remote4
+reserve extra exit=4
+Try moving nested to full destination then replace it in the same pool
+fleet-seats: pool other is full (0 of 0 seats held); nested gets no seat for model z - choose an overflow route or wait for a holder to finish
+reserve nested exit=4
+fleet-seats: reserved pool=shared id=nested generation=second (already held) used=6 capacity=6
+fleet-seats: released id=nested generation=first reason=prelaunch
+[{"generation":"first","lifecycle":"released"},{"generation":"second","lifecycle":"reserved"}]
+fleet-seats: pool shared is full (6 of 6 seats held); stillfull gets no seat for model a - choose an overflow route or wait for a holder to finish
+  holder /tmp/fleet.EpjTo3/local/state nested
+  holder /tmp/fleet.EpjTo3/primary/state .primary
+  holder /tmp/fleet.EpjTo3/primary/state main1
+  holder remote:host:/tmp/fleet.EpjTo3/host/state remote1
+  holder remote:host:/tmp/fleet.EpjTo3/host/state remote2
+  holder remote:host:/tmp/fleet.EpjTo3/host/state remote4
+reserve stillfull exit=4

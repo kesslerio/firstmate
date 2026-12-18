@@ -1,0 +1,58 @@
+/tmp/route.iOXCBm/main
+/tmp/route.iOXCBm/host
+Synthetic host record and operation. No running Herdr server required.
+kind=secondmate
+harness=claude
+backend=herdr
+endpoint_task_id=edge
+window=fm-lab-synthetic:w1:p1
+herdr_session=fm-lab-synthetic
+herdr_workspace_id=w1
+herdr_tab_id=w1:t1
+herdr_pane_id=w1:p1
+worktree=/tmp/route.iOXCBm/host
+project={run-worktree}
+home=/tmp/route.iOXCBm/host
+spawn_gen=successor
+model=a
+error: generation-mismatch: the host incarnation is not old; nothing was changed
+ctrl relaunch exit=6
+error: generation-mismatch: refusing to retire a successor
+ctrl retire exit=1
+Successor record unchanged.
+served edge policy=2678352290-58 epoch=r179760664426011037.1 holders=0
+fleet-seats: reserved pool=shared id=edge generation=candidate used=1 capacity=1
+fleet-seats: dispatched id=edge generation=candidate
+error: generation-mismatch: the host incarnation is not the reserved predecessor; nothing was changed
+seat_disposition={"schema":"fm-remote-seat-operation.v2","task":"edge","operation":"candidate","requested_generation":"candidate","actual_generation":null,"previous_generation":"old","disposition":"prelaunch","startup_confirmed":false,"old_stopped":false,"old_destroyed":false,"route":null,"actual_model":null,"complete":true}
+fleet-seats: retained - the host disposition for edge generation candidate is malformed or belongs to another operation (the seat stays counted until evidence resolves it)
+bin/fm-fleet-seats.sh reconcile-remote exit=3
+fleet-seats: released id=edge generation=candidate reason=prelaunch
+[{"generation":"candidate","lifecycle":"released"}]
+fleet-seats: reserved pool=shared id=edge generation=successor used=1 capacity=1
+fleet-seats: dispatched id=edge generation=successor
+Attempt retirement with missing, mismatched and then exact synthetic host evidence
+fleet-seats: retained - cleanup has no host retirement evidence for edge generation successor (the seat stays counted until evidence resolves it)
+bin/fm-fleet-seats.sh release exit=3
+mismatch generation
+fleet-seats: retained - host retirement evidence does not prove destruction of edge generation successor (the seat stays counted until evidence resolves it)
+bin/fm-fleet-seats.sh release exit=3
+mismatch home
+fleet-seats: retained - host retirement evidence does not prove destruction of edge generation successor (the seat stays counted until evidence resolves it)
+bin/fm-fleet-seats.sh release exit=3
+mismatch backend
+fleet-seats: retained - host retirement evidence does not prove destruction of edge generation successor (the seat stays counted until evidence resolves it)
+bin/fm-fleet-seats.sh release exit=3
+mismatch target
+fleet-seats: retained - host retirement evidence does not prove destruction of edge generation successor (the seat stays counted until evidence resolves it)
+bin/fm-fleet-seats.sh release exit=3
+mismatch destroyed
+fleet-seats: retained - host retirement evidence does not prove destruction of edge generation successor (the seat stays counted until evidence resolves it)
+bin/fm-fleet-seats.sh release exit=3
+fleet-seats: pool shared is full (1 of 1 seats held); other gets no seat for model a - choose an overflow route or wait for a holder to finish
+  holder /tmp/route.iOXCBm/main/state edge
+bin/fm-fleet-seats.sh reserve exit=4
+{"task":"edge","generation":"successor","home":"/tmp/route.iOXCBm/host","backend":"herdr","target":"fm-lab-synthetic:w1:p1","destroyed":true}
+fleet-seats: released id=edge generation=successor reason=teardown
+[{"generation":"candidate","lifecycle":"released","disposition":{"reason":"prelaunch","source":"reconcile-remote","generation":"candidate","route":{"placement":"remote","backend":"herdr","host":"lab-node","remote_root":"{run-worktree}","home":"/tmp/route.iOXCBm/host","target":"fm-lab-synthetic:w1:p1","operation":"candidate","spawn_gen":"candidate"},"operation":"candidate"}},{"generation":"successor","lifecycle":"released","disposition":{"reason":"teardown","source":"release","generation":"successor","route":{"placement":"remote","backend":"herdr","host":"lab-node","remote_root":"{run-worktree}","home":"/tmp/route.iOXCBm/host","target":"fm-lab-synthetic:w1:p1","operation":"successor","spawn_gen":"successor"},"operation":"successor"}}]
+fleet-seats: reserved pool=shared id=other generation=test used=1 capacity=1

@@ -1,0 +1,29 @@
+{run-worktree}/.q/lab.NJX31C/main
+Lab pooled on http://127.0.0.1:39353
+/tmp/mate.1FRXkh
+fm-gate-refuse: gate agent lifecycle permitted only against lab home {run-worktree}/.q/lab.NJX31C/main
+warning: T3 telemetry at http://127.0.0.1:39353 is not confirmed off; run the server that hosts Firstmate workers with T3CODE_TELEMETRY_ENABLED=false (docs/t3code-backend.md)
+fleet-seats: reserved pool=shared id=abortpooled generation=s1797606425.3210722.24522 used=1 capacity=1
+warning: secondmate abortpooled sync skipped before launch: cannot determine default branch
+fm-config-inherit: warning: skipped fleet-seats for /tmp/mate.1FRXkh/config: destination does not allow inherited item (not gitignored or guard failed)
+fm-t3-mcp: T3 t3_thread_send failed: launch turn refused
+error: T3 refused the launch turn for abortpooled on thread mcp:3b166564-fb5d-429c-adcd-de22bbf23819; inspect the thread in T3 Code
+warning: the fleet seat for abortpooled generation s1797606425.3210722.24522 stays counted: its launch was submitted to mcp:3b166564-fb5d-429c-adcd-de22bbf23819 and startup was not confirmed (reconcile with bin/fm-fleet-seats.sh reclaim abortpooled --generation s1797606425.3210722.24522)
+Pending archive of mcp:3b166564-fb5d-429c-adcd-de22bbf23819, credential link and launch environment present
+"mcp:3b166564-fb5d-429c-adcd-de22bbf23819"
+error: T3 turn refused while abortpooled has an active lifecycle operation
+concurrent turn exit=1
+spawn exit=1
+{"tool":"t3_thread_launch","thread":null,"action":null}
+{"tool":"t3_thread_send","thread":"mcp:3b166564-fb5d-429c-adcd-de22bbf23819","action":null}
+{"tool":"t3_thread_organize","thread":"mcp:3b166564-fb5d-429c-adcd-de22bbf23819","action":"archive"}
+{
+  "archived": true,
+  "status": "idle"
+}
+{
+  "env": {
+    "LOCAL_SETTING": "keep"
+  }
+}
+After rollback, child credential link, binding and metadata absent. Parent credential retained.
